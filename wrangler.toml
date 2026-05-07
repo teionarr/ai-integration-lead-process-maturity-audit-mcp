@@ -1,0 +1,21 @@
+name = "ai-process-maturity-audit-mcp"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[durable_objects.bindings]]
+name = "MCP_OBJECT"
+class_name = "ProcessMaturityAuditMCP"
+
+# SQLite-backed Durable Objects are included in the Workers free tier.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ProcessMaturityAuditMCP"]
+
+# Custom domain (uncomment after binding in the Workers dashboard).
+# routes = [
+#   { pattern = "process.example.com/*", custom_domain = true }
+# ]
+
+[observability]
+enabled = true

@@ -1,0 +1,25 @@
+{
+  "name": "ai-integration-lead-process-maturity-audit-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remote MCP server that delivers the AI Integration Lead process-maturity audit skill (five rituals, three templates) to any LLM client.",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "npm run sync-content && wrangler dev",
+    "deploy": "npm run sync-content && wrangler deploy",
+    "typecheck": "npm run sync-content && tsc --noEmit",
+    "copy-content": "cp \"../Dashboard/Artifacts/Process Maturity/SKILL_process_maturity_audit.md\" content/ && cp \"../Dashboard/Artifacts/Process Maturity/AI_PROCESS_MATURITY.md\" content/ && cp \"../Dashboard/Artifacts/Process Maturity/PRE_MORTEM.md\" content/templates/ && cp \"../Dashboard/Artifacts/Process Maturity/POST_MORTEM.md\" content/templates/ && cp \"../Dashboard/Artifacts/Process Maturity/ROLLOUT_PLAN.md\" content/templates/",
+    "sync-content": "node scripts/sync-content.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.18.0",
+    "agents": "^0.0.95",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250109.0",
+    "typescript": "^5.7.2",
+    "wrangler": "^3.99.0"
+  }
+}
